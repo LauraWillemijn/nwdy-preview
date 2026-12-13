@@ -5,8 +5,7 @@
    - donkere koppen in Deep Petrol; op de homepage een draaiende wereldbol met de NWDY-landen;
    - witte en zandkleurige secties met haarlijnen, scherpe hoeken en veel lucht;
    - Vivid Orange alleen als accent: één knop, een cijfer, een lijn;
-   - een korte regel tekst (.eyebrow) waar een kop context nodig heeft, zonder nummers;
-   - een lichte 3D-kanteling op beeldkaarten (js/site.js, [data-tilt]).
+   - een korte regel tekst (.eyebrow) waar een kop context nodig heeft, zonder nummers.
    In WordPress: dit bestand wordt de stylesheet van het thema; elke <section> is een blok. */
 
 @font-face { font-family: "Aptos"; src: local("Aptos"), url("../assets/fonts/Aptos.ttf") format("truetype"); font-weight: 400; font-display: swap; }
@@ -211,29 +210,26 @@ p { text-wrap: pretty; max-width: 68ch; }
 @media (max-width: 520px) { .quote-card { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------------------------ Hoe we ons onderscheiden */
-.claims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: claim; }
-.claims li { position: relative; padding: 2.25rem clamp(1.25rem, 2vw, 2rem) 2.5rem; border-top: 1px solid var(--line-strong); }
-.claims li + li { border-left: 1px solid var(--line); }
-.claims li:first-child { padding-left: 0; }
-.claims li::before { content: ""; position: absolute; left: 0; top: -1px; width: 2.5rem; height: 2px; background: var(--orange); }
-.claims li + li::before { left: clamp(1.25rem, 2vw, 2rem); }
-.claims li::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
-.claims li:hover::after { transform: scaleX(1); }
+/* Links een foto, rechts de vier punten in twee rijen; zelfde kolommen als de sectiekop */
+.apart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: stretch; }
+.apart .photo { position: relative; min-height: clamp(18rem, 30vw, 27rem); }
+.apart .photo img { position: absolute; inset: 0; }
+.claims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; column-gap: clamp(1.5rem, 3vw, 3rem); }
+.claims li { position: relative; padding: 1.75rem 0 2rem; border-top: 1px solid var(--line-strong); }
+.claims li::before { content: ""; position: absolute; left: 0; top: -1px; width: 2.5rem; height: 2px; background: var(--orange); transition: width .6s var(--ease); }
+.claims li:hover::before { width: 100%; }
 .claims h3 { font-size: clamp(1.25rem, 1.7vw, 1.625rem); }
-.claims p { margin-top: 1rem; color: var(--muted); }
-@media (max-width: 1000px) {
-  .claims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .claims li:nth-child(3) { padding-left: 0; border-left: 0; }
+.claims p { margin-top: .85rem; color: var(--muted); }
+@media (max-width: 860px) {
+  .apart { grid-template-columns: 1fr; }
+  .apart .photo { min-height: 0; aspect-ratio: 3 / 2; }
 }
-@media (max-width: 600px) {
-  .claims { grid-template-columns: 1fr; }
-  .claims li { padding-left: 0; border-left: 0 !important; }
-  .claims li::before { margin-bottom: 1.25rem; }
-}
+@media (max-width: 520px) { .claims { grid-template-columns: 1fr; grid-auto-rows: auto; } }
 
 /* ------------------------------------------------------------------ AI Labs */
+/* Links de tekst op petrol, rechts de foto tot aan de rand; er staat geen tekst over de foto. */
 .ai-band { position: relative; overflow: hidden; isolation: isolate; }
-.ai-band .ai-photo { position: absolute; inset: 0 0 0 42%; z-index: -1; margin: 0; }
+.ai-band .ai-photo { position: absolute; inset: 0 0 0 42%; z-index: -1; margin: 0; overflow: hidden; }
 .ai-band .ai-photo img { width: 100%; height: 100%; object-fit: cover; }
 .ai-band .ai-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--petrol) 0%, rgba(13, 59, 66, .75) 28%, rgba(13, 59, 66, .1) 70%), linear-gradient(0deg, rgba(13, 59, 66, .85) 0%, rgba(13, 59, 66, 0) 45%); }
 .ai { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 6rem); }
@@ -400,12 +396,6 @@ main > .section:not(.band) + .section:not(.band) { border-top: 1px solid var(--l
 .close-in p { margin-top: 1.25rem; max-width: 34rem; }
 .close-in .btn { margin-top: 2rem; }
 
-/* ------------------------------------------------------------------ 3D-kanteling (js/site.js) */
-[data-tilt] { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); will-change: transform; }
-[data-tilt].tilting { transition: transform .12s linear, box-shadow .3s var(--ease), border-color .3s var(--ease); }
-[data-tilt]::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .22), transparent 45%); opacity: 0; transition: opacity .4s var(--ease); }
-[data-tilt].tilting::before { opacity: 1; }
-.page-hero-photo[data-tilt] { position: relative; }
 
 /* ------------------------------------------------------------------ Footer */
 .footer { background: var(--petrol-deep); color: rgba(255, 255, 255, .78); padding-block: clamp(3.5rem, 7vw, 6rem) 2rem; margin-top: calc(var(--gap-section) / 2); }
@@ -448,11 +438,17 @@ main:has(> .band:last-child) + .footer, main:has(> .connect:last-child) + .foote
 .fit-list li + li { padding-left: clamp(1rem, 2vw, 1.75rem); border-left: 1px solid rgba(255, 255, 255, .14); }
 .fit-list b { font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--white); margin-bottom: .25rem; }
 .fit-list span { color: rgba(255, 255, 255, .72); font-size: 1rem; }
+.fit-list strong { font-weight: 600; color: var(--white); }
 .fit-ai { margin-top: clamp(1.75rem, 3vw, 2.5rem); padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .2); max-width: 48rem; color: rgba(255, 255, 255, .88); }
 @media (max-width: 900px) {
   .fit-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fit-list li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .fit-list li:nth-child(n+3) { margin-top: 1.25rem; }
+}
+@media (max-width: 560px) {
+  .fit-list { grid-template-columns: 1fr; }
+  .fit-list li, .fit-list li + li { padding-left: 0; padding-right: 0; border-left: 0; }
+  .fit-list li + li { margin-top: 1.25rem; }
 }
 .faces { display: flex; margin-top: 1.75rem; }
 .faces li + li { margin-left: -.85rem; }
@@ -465,9 +461,63 @@ main:has(> .band:last-child) + .footer, main:has(> .connect:last-child) + .foote
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .photo:hover img { transform: scale(1.03); }
 .photo--who { margin-top: clamp(2rem, 4vw, 3rem); aspect-ratio: 4 / 3; }
-.photo--wide { margin-bottom: clamp(2.5rem, 5vw, 4rem); aspect-ratio: 21 / 9; }
+.photo--wide { margin-bottom: clamp(2.5rem, 5vw, 4rem); height: clamp(10rem, 19vw, 16rem); }
 .photo--wide img { object-position: 60% 40%; }
-.photo-duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1rem, 2vw, 1.5rem); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.photo-duo .photo { aspect-ratio: auto; height: clamp(16rem, 32vw, 28rem); }
-@media (max-width: 760px) { .photo--wide { aspect-ratio: 3 / 2; } .photo-duo { grid-template-columns: 1fr; } .photo-duo .photo { height: 15rem; } }
 @media (max-width: 760px) { .close { align-items: start; padding-bottom: 11rem; } }
+
+/* ---------- Kop met beeldvullende foto ---------- */
+.page-hero--cover { display: grid; align-items: end; min-height: clamp(30rem, 74vh, 46rem); padding-top: clamp(6rem, 14vw, 11rem); }
+.page-hero--cover .wrap > div { max-width: 40rem; }
+.page-hero-cover { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.page-hero-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
+.page-hero--cover::before { background: linear-gradient(90deg, rgba(6, 29, 33, .94) 0%, rgba(6, 29, 33, .82) 34%, rgba(6, 29, 33, .28) 62%, rgba(6, 29, 33, 0) 82%), linear-gradient(0deg, rgba(6, 29, 33, .7) 0%, rgba(6, 29, 33, 0) 40%); }
+@media (prefers-reduced-motion: no-preference) { .page-hero-cover img { animation: cover-in 2.4s var(--ease) both; } @keyframes cover-in { from { transform: scale(1.06); opacity: .4; } } }
+@media (max-width: 860px) { .page-hero--cover { padding-top: 13rem; } .page-hero-cover { inset: 0 0 auto 0; height: 19rem; } .page-hero-cover img { object-position: 88% 40%; } .page-hero--cover::before { background: linear-gradient(180deg, rgba(6, 29, 33, .1) 0%, rgba(6, 29, 33, .1) 7rem, #071F23 18rem); } }
+.facts-points { margin-top: clamp(2.5rem, 5vw, 4.5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.facts-points li { position: relative; padding: 2rem clamp(1.25rem, 2vw, 2rem) .5rem; border-top: 1px solid var(--line-strong); transition: background-color .4s var(--ease); }
+.facts-points li:first-child { padding-left: 0; }
+.facts-points li + li { border-left: 1px solid var(--line); }
+.facts-points p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.45; letter-spacing: -0.008em; color: var(--petrol); text-wrap: pretty; }
+@media (max-width: 1000px) { .facts-points { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; } .facts-points li:nth-child(odd) { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) { .facts-points { grid-template-columns: 1fr; } .facts-points li, .facts-points li + li { padding-left: 0; border-left: 0; } }
+.page-hero--cover .lead { font-size: clamp(1.375rem, 2.2vw, 1.875rem); }
+.page-hero--team .page-hero-cover img { object-position: 70% 35%; }
+.page-hero--acq .page-hero-cover img { object-position: 70% 50%; }
+.acq-intro { padding-bottom: 0; }
+.intro-large { max-width: 56rem; font-size: clamp(1.375rem, 2.1vw, 1.875rem); line-height: 1.4; letter-spacing: -0.012em; color: var(--petrol); text-wrap: pretty; }
+
+/* ---------- Ritme in de achtergronden ---------- */
+.band--tint { background: var(--sand-soft); }
+.who-head h2::before { content: ""; display: block; width: 3rem; height: 2px; margin-bottom: 1.5rem; background: var(--orange); }
+
+/* ---------- Tijdlijn ---------- */
+.timeline { position: relative; display: block; padding-left: clamp(2rem, 4vw, 3rem); }
+.timeline::before, .timeline::after { content: ""; position: absolute; left: 5px; top: .9rem; bottom: .9rem; width: 2px; background: var(--line-strong); }
+.timeline::after { background: var(--orange); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.timeline li { position: relative; padding: .85rem 0; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.4; color: var(--muted); opacity: .55; transform: translateX(10px); transition: opacity .5s var(--ease), transform .5s var(--ease), color .5s; }
+.timeline li::before { content: ""; position: absolute; left: calc(-1 * clamp(2rem, 4vw, 3rem)); top: 1.35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--sand-soft); border: 2px solid var(--line-strong); z-index: 1; transition: background-color .4s, border-color .4s, transform .4s var(--ease); }
+.timeline li.passed { opacity: 1; transform: none; color: var(--petrol); }
+.timeline li.passed::before { background: var(--orange); border-color: var(--orange); transform: scale(1.15); }
+html:not(.js) .timeline li { opacity: 1; transform: none; color: var(--petrol); }
+/* ---------- Beweging bij scrollen ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  img.drift { scale: 1.14; translate: 0 var(--py, 0%); will-change: translate; }
+  .page-hero-cover img { translate: 0 var(--py, 0px); }
+}
+/* Het eerste principe ("We do not sell.") valt meer op dan de andere vier */
+.sell .principles li:first-child { padding-left: clamp(1rem, 1.6vw, 1.5rem) !important; background: var(--petrol); border-top-color: var(--petrol); border-radius: var(--radius); }
+.sell .principles li:first-child h3 { font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--white); }
+.sell .principles li:first-child p { color: rgba(255, 255, 255, .82); }
+.sell .principles li:first-child + li { border-left: 0; }
+/* Why NWDY exists: tekst begint op de hoogte van de titel, het citaat eindigt op de onderkant van de foto */
+.who { align-items: stretch; }
+.who-text { display: flex; flex-direction: column; padding-top: calc(3rem + 2px); }
+.who-text .lead { text-wrap: pretty; }
+.who-text .quote-card { margin-top: auto; }
+.who-text .lead + .quote-card { padding-top: clamp(1.75rem, 3vw, 2.5rem); }
+.who-text .lead { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.quote-card { align-items: center; }
+@media (max-width: 860px) { .who-text { padding-top: 0; } }
+.sec-head { align-items: start; }
+.sec-head::before { content: ""; grid-column: 1 / -1; width: 3rem; height: 2px; background: var(--orange); margin-bottom: .5rem; }
+@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } }

@@ -39,6 +39,7 @@
     count.textContent = n + (n === 1 ? ' company' : ' companies');
     empty.hidden = n !== 0;
     reset.hidden = !(s || k);
+    [].forEach.call(document.querySelectorAll('.sector-tile'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sector') === s ? 'true' : 'false'); });
   }
 
   fill(sectorSel, 'All sectors', unique('sector'));
@@ -64,6 +65,22 @@
       if (target && target.scrollIntoView) window.setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 50);
     }
   } catch (e) {}
+  // Sectorknoppen: elke sector uit de lijst met het aantal bedrijven erachter; een klik filtert
+  var tiles = document.getElementById('sector-tiles');
+  if (tiles) {
+    var per = {};
+    data.forEach(function (c) { c.sector.forEach(function (v) { if (v) per[v] = (per[v] || 0) + 1; }); });
+    Object.keys(per).sort(function (a, b) { return per[b] - per[a] || a.localeCompare(b); }).forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sector-tile'; b.setAttribute('data-sector', v); b.setAttribute('aria-pressed', 'false');
+      var n = document.createElement('strong'); n.textContent = per[v];
+      var t = document.createElement('span'); t.textContent = v;
+      b.appendChild(t); b.appendChild(document.createTextNode(' ')); b.appendChild(n);
+      b.addEventListener('click', function () { sectorSel.value = sectorSel.value === v ? '' : v; apply(); });
+      tiles.appendChild(b);
+    });
+    tiles.hidden = false;
+  }
   sectorSel.addEventListener('change', apply);
   countrySel.addEventListener('change', apply);
   reset.addEventListener('click', function () {

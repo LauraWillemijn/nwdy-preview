@@ -1,30 +1,28 @@
 .acad-h { max-width: 22ch; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 
-/* Tabellen: lijnen, geen tegel; scrollt horizontaal in de eigen container */
+/* Programma's als lijst: rustige rijen met lijnen; scrollt horizontaal in de eigen container */
 .table-scroll { overflow-x: auto; max-width: 100%; }
 .prog { width: 100%; border-collapse: collapse; text-align: left; }
-.prog th, .prog td { padding: 1.25rem 1.5rem 1.25rem 0; vertical-align: top; text-align: left; }
-.prog thead th { font-weight: 700; color: var(--petrol); border-bottom: 1px solid var(--petrol); }
-.prog tbody tr > * { border-bottom: 1px solid var(--line); }
-.prog tbody th { font-weight: 700; color: var(--petrol); width: 20%; }
-.prog td:nth-child(2) { width: 24%; }
-.prog td:nth-child(4) { width: 18%; }
+.prog th, .prog td { padding: 1.35rem 2rem 1.35rem 0; vertical-align: baseline; text-align: left; }
+.prog tr > :last-child { padding-right: 0; }
+.prog thead th { padding-block: 0 .9rem; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); border-bottom: 1px solid var(--petrol); }
+.prog tbody tr > * { border-bottom: 1px solid var(--line); transition: background-color .2s; }
+.prog tbody th { width: 22%; font-size: clamp(1.125rem, 1.45vw, 1.3125rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--petrol); }
+.prog tbody th { position: relative; padding-left: 1.75rem; }
+.prog tbody th::before { content: ""; position: absolute; left: 0; top: calc(1.35rem + .62em); width: 1rem; height: 2px; background: var(--orange); }
+.prog td { color: var(--ink); line-height: 1.5; }
+.prog td:nth-child(2) { width: 23%; color: var(--muted); }
+.prog td:nth-child(4) { width: 20%; color: var(--muted); }
 @media (max-width: 860px) {
   .prog, .prog tbody, .prog tr, .prog th, .prog td { display: block; width: auto !important; }
   .prog thead { position: absolute; left: -999px; }
   .prog tbody tr { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
   .prog tbody tr > * { border-bottom: 0; }
-  .prog tbody th { font-size: var(--fs-h3); line-height: 1.15; padding: 0 0 .5rem; }
-  .prog td { padding: .3rem 0; }
+  .prog tbody th { font-size: var(--fs-h3); line-height: 1.15; padding: 0 0 .5rem 1.75rem; }
+  .prog tbody th::before { top: .55em; }
+  .prog td { padding: .3rem 0; color: var(--ink) !important; }
   .prog td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--petrol); }
 }
-
-/* Leiderschap */
-.lead-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(2rem, 4vw, 4rem); align-items: start; }
-.lead-side h2 { margin-bottom: 2rem; }
-.lead-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; }
-.lead-photo img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 1100px) { .lead-grid { grid-template-columns: 1fr; } .lead-photo { display: none; } .lead-side h2 { margin-bottom: 0; } }
 
 /* AI Labs: band in Deep Petrol, cijfers als één paneel (patroon .figures-grid) */
 .ailabs h2 { max-width: 20ch; }
@@ -42,6 +40,6 @@
 @media (max-width: 860px) { .levels li { grid-template-columns: 1fr; } }
 
 /* Afsluiter */
-.acad-close { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: clamp(2rem, 4vw, 3.5rem); }
+.acad-close { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
 .acad-close > div { max-width: 46rem; }
 .acad-close > div > * + * { margin-top: 1rem; }

@@ -17,7 +17,7 @@
   var boxes = [].slice.call(document.querySelectorAll('[data-globe]'));
   var ph = document.querySelector('.page-hero');
   // niet in een kop die al een foto heeft: bol en foto over elkaar is te druk
-  if (ph && !ph.querySelector('[data-globe]') && !ph.querySelector('.page-hero-photo')) {
+  if (ph && !ph.querySelector('[data-globe]') && !ph.querySelector('.page-hero-photo, .page-hero-cover')) {
     var el = document.createElement('div');
     el.className = 'page-globe';
     el.setAttribute('data-globe', 'horizon');
@@ -71,7 +71,7 @@
     var born = performance.now(), running = false, visible = true, last = 0, drag = null, hover = null;
 
     // zonlicht: richting in beeld (x rechts, y omhoog, z naar de kijker)
-    var L1 = norm(mode === 'hero' ? [.62, .5, .6] : [.35, .75, .55]), L0 = norm([-.25, .1, -.95]), L = L1;
+    var L1 = norm(mode === 'hero' ? [-.42, .68, .6] : [.35, .75, .55]), L0 = norm([-.25, .1, -.95]), L = L1;
     var SUN = mode === 'hero' ? -38 : -62;   // plek van de zon op de rand, in graden (0 = rechts, -90 = boven)
 
     function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
@@ -84,8 +84,8 @@
       var narrow = r.width < 860;
       var target;
       if (mode === 'hero') {
-        if (narrow) { R = W * .62; cx = W * .86; cy = H * .3; }
-        else { R = Math.min(H * .52, W * .36); cx = W * .83; cy = H * .61; }
+        if (narrow) { R = W * .62; cx = W * .86; cy = H * .3; SUN = -152; }
+        else { R = Math.min(H * .52, W * .36); cx = W * .83; cy = H * .61; SUN = -135; }
         target = .36;
       } else {
         R = narrow ? W * 1.15 : Math.max(W * .6, H * 1.7);
@@ -185,17 +185,34 @@
       // de dageraad: het licht draait van achter de aarde naar voren, de zon komt op
       var dawn = mode === 'hero' ? ease((age - .1) / 2.6) : 1;
       L = norm([L0[0] + (L1[0] - L0[0]) * dawn, L0[1] + (L1[1] - L0[1]) * dawn, L0[2] + (L1[2] - L0[2]) * dawn]);
-      var sa = (SUN + (1 - dawn) * 46) * RAD, sx = cx + Math.cos(sa) * R, sy = cy + Math.sin(sa) * R;
+      var sa, sx, sy, sunR = R * .115, shine = 0;
+      if (mode === 'hero') {
+        // de zon komt recht omhoog achter de bol vandaan en blijft half achter de rand staan
+        var up = ease((age - .3) / 3.4);
+        // de nieuwe dag: gelijk met de bogen vanaf Utrecht gaat de zon langzaam feller schijnen
+        shine = ease((age - 2.3) / 4.2);
+        sa = SUN * RAD; var sd = R * (.8 + .12 * up);
+        sx = cx + Math.cos(sa) * sd; sy = cy + Math.sin(sa) * sd;
+      } else {
+        sa = (SUN + (1 - dawn) * 46) * RAD; sx = cx + Math.cos(sa) * R; sy = cy + Math.sin(sa) * R;
+      }
       ctx.globalAlpha = .25 + .75 * dawn;
 
       // 1. het licht van de zon achter de aarde
       ctx.globalCompositeOperation = 'lighter';
       var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, mode === 'hero' ? R * 1.1 : Math.min(R * .9, H * .9));
-      g.addColorStop(0, 'rgba(255, 196, 150, .55)');
-      g.addColorStop(.18, 'rgba(255, 128, 64, .28)');
-      g.addColorStop(.55, 'rgba(255, 90, 31, .07)');
+      g.addColorStop(0, 'rgba(255, 196, 150, ' + (mode === 'hero' ? .08 + .3 * shine : .55) + ')');
+      g.addColorStop(.18, 'rgba(255, 128, 64, ' + (mode === 'hero' ? .05 + .16 * shine : .28) + ')');
+      g.addColorStop(.55, 'rgba(255, 90, 31, ' + (.07 + .06 * shine) + ')');
       g.addColorStop(1, 'rgba(255, 90, 31, 0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (mode === 'hero') {
+        // de zon als brede, zachte gloed zonder kern of rand; de bol wordt er daarna overheen getekend
+        var cr = sunR * (4 + 5 * shine);
+        var co = ctx.createRadialGradient(sx, sy, 0, sx, sy, cr);
+        co.addColorStop(0, 'rgba(255, 226, 190, ' + (.08 + .42 * shine) + ')'); co.addColorStop(.14, 'rgba(255, 196, 140, ' + (.06 + .3 * shine) + ')'); co.addColorStop(.3, 'rgba(255, 150, 84, ' + (.04 + .17 * shine) + ')'); co.addColorStop(.55, 'rgba(255, 112, 48, ' + (.02 + .07 * shine) + ')'); co.addColorStop(1, 'rgba(255, 90, 31, 0)');
+        ctx.fillStyle = co; ctx.beginPath(); ctx.arc(sx, sy, cr, 0, 6.2832); ctx.fill();
+      }
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
 
@@ -288,8 +305,8 @@
       rim.addColorStop(.5, 'rgba(255, 120, 60, .06)');
       rim.addColorStop(1, 'rgba(255, 120, 60, 0)');
       ctx.save();
-      ctx.shadowColor = 'rgba(255, 120, 50, .9)'; ctx.shadowBlur = 28 * dpr;
-      ctx.strokeStyle = rim; ctx.lineWidth = 1.6 * dpr;
+      ctx.shadowColor = 'rgba(255, 120, 50, .9)'; ctx.shadowBlur = (20 + 10 * shine) * dpr;
+      ctx.strokeStyle = rim; ctx.lineWidth = (1.6 + 1.4 * shine) * dpr;
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
       ctx.restore();
       // een dunne, koele rand rondom, zodat de bol ook aan de nachtkant loskomt van de lucht
@@ -302,11 +319,12 @@
       haze.addColorStop(0, 'rgba(140, 201, 194, .30)'); haze.addColorStop(.3, 'rgba(140, 201, 194, .10)'); haze.addColorStop(1, 'rgba(140, 201, 194, 0)');
       ctx.fillStyle = haze; ctx.beginPath(); ctx.arc(cx, cy, R * (1 + hw), 0, 6.2832); ctx.arc(cx, cy, R, 0, 6.2832, true); ctx.fill();
       ctx.globalCompositeOperation = 'source-over';
-      // de zon zelf, net achter de rand
+      // de zon zelf, net achter de rand (in de hero staat de schijf al achter de bol)
+      if (mode === 'hero') sunR = 0;
       var c = ctx.createRadialGradient(sx, sy, 0, sx, sy, 22 * dpr);
       c.addColorStop(0, 'rgba(255, 250, 240, .95)'); c.addColorStop(.4, 'rgba(255, 200, 150, .5)'); c.addColorStop(1, 'rgba(255, 160, 100, 0)');
       ctx.globalCompositeOperation = 'lighter';
-      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(sx, sy, 22 * dpr, 0, 6.2832); ctx.fill();
+      if (sunR) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(sx, sy, 22 * dpr, 0, 6.2832); ctx.fill(); }
       ctx.globalCompositeOperation = 'source-over';
 
       if (mode !== 'hero') return;
@@ -344,7 +362,7 @@
       if (hover && hover.front) {
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2 * dpr;
         ctx.beginPath(); ctx.arc(hover.sx * dpr, hover.sy * dpr, 7 * dpr, 0, 6.2832); ctx.stroke();
-        label.hidden = false; label.textContent = hover.name;
+        label.hidden = false; label.textContent = hover.name + (hover.count ? ' · ' + hover.count + (hover.count === 1 ? ' company' : ' companies') : '');
         label.style.left = hover.sx + 'px'; label.style.top = hover.sy + 'px';
       } else if (label) label.hidden = true;
     }
@@ -382,7 +400,7 @@
 
     if (mode === 'hero') {
       var nearest = function (x, y) {
-        var best = null, bd = 16 * 16;
+        var best = null, bd = 30 * 30;
         data.markers.forEach(function (m) {
           if (!m.front) return;
           var d = (m.sx - x) * (m.sx - x) + (m.sy - y) * (m.sy - y);
