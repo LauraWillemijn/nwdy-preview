@@ -1,0 +1,52 @@
+/* Companies page */
+.page-hero h1 { max-width: 20ch; font-size: clamp(2rem, 6.4vw, 6rem); }
+.page-hero p:not(.lead) { margin-top: 1rem; max-width: 46rem; }
+
+/* Cijfers: één wit paneel (patroon van de home) */
+.facts { padding-bottom: calc(var(--gap-section) / 2); }
+.facts-grid { grid-template-columns: repeat(3, 1fr); }
+.facts .figure + .figure { border-left: 1px solid var(--line); border-top: 0; }
+.figure--key strong { color: var(--orange-text); }
+@media (max-width: 640px) {
+  .facts-grid { grid-template-columns: 1fr; }
+  .facts .figure { min-height: 8rem; }
+  .facts .figure + .figure { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* Filters en lijst op een witte band */
+.find-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.filters { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
+.filters[hidden] { display: none; }
+.filter-group { display: flex; flex-direction: column; gap: .4rem; min-width: min(100%, 16rem); }
+.filter-label { font-weight: 600; color: var(--petrol); }
+.filters select { appearance: none; -webkit-appearance: none; font: inherit; color: var(--ink); background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D3B42' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center / 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); min-height: 3.25rem; padding: .75rem 3rem .75rem 1.1rem; cursor: pointer; width: 100%; }
+.filters .btn-light { background: var(--sand); }
+.filters .btn-light:hover { background: var(--sand-deep); }
+.count { margin-top: 2rem; font-weight: 600; color: var(--petrol); font-size: var(--fs-lead); }
+
+/* Bedrijven als rustige regels met een lijn: naam, sector, land, link */
+.cards { margin-top: 1rem; border-bottom: 1px solid var(--line); }
+.card { display: grid; grid-template-columns: 7rem minmax(0, 1.3fr) minmax(0, 1.7fr) 8rem; align-items: center; gap: .5rem 1.25rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.card[hidden] { display: none; }
+.card-logo { width: 7rem; height: 3.25rem; display: flex; align-items: center; justify-content: flex-start; }
+.card-logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.card-logo--text { justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--sand); color: var(--petrol); font-weight: 700; font-size: .8125rem; letter-spacing: -0.01em; }
+.card h3 { font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
+.card dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; font-size: 1.0625rem; }
+.card dd { margin: 0; }
+.card .more { justify-self: end; padding-block: .5rem; font-size: 1.0625rem; white-space: nowrap; }
+@media (max-width: 760px) {
+  .card { grid-template-columns: 5.5rem minmax(0, 1fr); align-items: start; }
+  .card-logo { width: 5.5rem; height: 2.75rem; }
+  .card-logo { grid-row: 1 / span 3; }
+  .card h3, .card dl, .card .more { grid-column: 2; }
+  .card dl { grid-template-columns: 1fr; gap: .1rem; }
+  .card .more { justify-self: start; }
+}
+.empty { margin-top: 1.5rem; font-weight: 600; }
+.empty[hidden] { display: none; }
+
+.reach h2 { max-width: 12ch; }
+.reach-text > * + * { margin-top: 1.5rem; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
+.cta-row h2 { max-width: 18ch; }

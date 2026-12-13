@@ -1,0 +1,52 @@
+/* Team page */
+.page-hero h1 { max-width: 12ch; }
+.team-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; justify-content: space-between; }
+.team-grid { margin-top: clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.person { background: var(--white); border-radius: var(--radius); padding: 1rem 1rem 1.25rem; display: flex; flex-direction: column; }
+.person .portrait { aspect-ratio: 1 / 1; background: var(--sand-deep); border-radius: calc(var(--radius) - 8px); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 1.25rem; }
+.person .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.person .portrait svg * { fill: rgba(255, 255, 255, .55); }
+.person h3, .person p { padding-inline: .5rem; }
+.person .role { margin-top: .35rem; font-weight: 600; }
+.person .contact { margin-top: .35rem; overflow-wrap: anywhere; }
+.person .contact a { color: var(--orange-text); font-weight: 600; }
+.person .actions { margin-top: 1rem; margin-inline: .5rem; padding-top: .5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.person .actions a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--orange-text); font-weight: 600; text-decoration: none; }
+.person .actions a:hover { color: var(--petrol); text-decoration: underline; }
+
+/* Who we are: band in Deep Petrol */
+.who-us { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.who-card h2 { margin-bottom: 1.5rem; }
+.who-card .lead { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.35; }
+.who-us .quote { padding-left: clamp(2rem, 4vw, 4rem); border-left: 1px solid var(--line-dark); }
+.who-us .quote p { color: var(--white); }
+.who-us .quote footer { color: var(--seafoam); }
+
+/* Leadership: tekst met een lijn */
+.members { margin-top: clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem; }
+.member img { width: min(100%, 11rem); aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; display: block; background: var(--sand); }
+.member h4 { margin: 1rem 0 0; font-size: 1.25rem; line-height: 1.2; color: var(--petrol); }
+.member p { margin: .25rem 0 0; font-weight: 600; color: var(--orange-text); }
+.members-title { margin-top: clamp(3rem, 6vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--line); font-size: clamp(1.5rem, 2.2vw, 2rem); color: var(--petrol); }
+.lead-card { margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); padding-top: 2rem; display: grid; gap: .75rem; max-width: 46rem; }
+.lead-card h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); color: var(--petrol); }
+.lead-role { font-weight: 600; color: var(--orange-text); }
+.lead-links a { font-weight: 600; }
+.team-foot { margin-top: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 1100px) { .members { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .team-grid { grid-template-columns: repeat(2, 1fr); } .members { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .who-us { grid-template-columns: 1fr; }
+  .who-us .quote { padding-left: 0; border-left: 0; padding-top: 2rem; border-top: 1px solid var(--line-dark); }
+}
+/* Op telefoons twee portretten naast elkaar: zeven kaarten onder elkaar wordt te lang */
+@media (max-width: 520px) { .team-grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; } }
+/* Compacter: zes portretten op één rij op brede schermen */
+@media (min-width: 1100px) {
+  .team-grid { grid-template-columns: repeat(6, 1fr); gap: .75rem; }
+  .person { padding: .6rem .6rem 1rem; }
+  .person .portrait { margin-bottom: .9rem; }
+  .person h3 { font-size: 1.125rem; }
+  .person .contact { font-size: .8125rem; }
+}
+.member img { width: min(100%, 8rem); }

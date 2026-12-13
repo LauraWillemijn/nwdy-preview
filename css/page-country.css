@@ -1,0 +1,11 @@
+/* Country page (static forerunner of the country taxonomy archive) */
+.country-hero .back-link { display: inline-block; font-weight: 600; color: var(--seafoam); text-decoration: none; padding-block: .5rem; margin-bottom: 1rem; }
+.country-hero .back-link:hover { color: var(--white); text-decoration: underline; }
+.country-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem clamp(2rem, 5vw, 5rem); }
+.country-head-text { flex: 1 1 22rem; min-width: 0; }
+.country-hero h1 { max-width: 14ch; overflow-wrap: anywhere; }
+.country-hero .lead { margin-top: 1.5rem; }
+.country-shape { flex: 0 1 clamp(9rem, 22vw, 18rem); width: clamp(9rem, 22vw, 18rem); max-height: 18rem; height: auto; fill: var(--seafoam); }
+.country-empty { margin-top: 1rem; }
+.country-all { margin-top: 2rem; }
+@media (max-width: 640px) { .country-shape { width: 9rem; max-height: 9rem; } }

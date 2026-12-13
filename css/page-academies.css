@@ -1,0 +1,47 @@
+.acad-h { max-width: 22ch; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* Tabellen: lijnen, geen tegel; scrollt horizontaal in de eigen container */
+.table-scroll { overflow-x: auto; max-width: 100%; }
+.prog { width: 100%; border-collapse: collapse; text-align: left; }
+.prog th, .prog td { padding: 1.25rem 1.5rem 1.25rem 0; vertical-align: top; text-align: left; }
+.prog thead th { font-weight: 700; color: var(--petrol); border-bottom: 1px solid var(--petrol); }
+.prog tbody tr > * { border-bottom: 1px solid var(--line); }
+.prog tbody th { font-weight: 700; color: var(--petrol); width: 20%; }
+.prog td:nth-child(2) { width: 24%; }
+.prog td:nth-child(4) { width: 18%; }
+@media (max-width: 860px) {
+  .prog, .prog tbody, .prog tr, .prog th, .prog td { display: block; width: auto !important; }
+  .prog thead { position: absolute; left: -999px; }
+  .prog tbody tr { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .prog tbody tr > * { border-bottom: 0; }
+  .prog tbody th { font-size: var(--fs-h3); line-height: 1.15; padding: 0 0 .5rem; }
+  .prog td { padding: .3rem 0; }
+  .prog td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--petrol); }
+}
+
+/* Leiderschap */
+.lead-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.lead-side h2 { margin-bottom: 2rem; }
+.lead-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; }
+.lead-photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1100px) { .lead-grid { grid-template-columns: 1fr; } .lead-photo { display: none; } .lead-side h2 { margin-bottom: 0; } }
+
+/* AI Labs: band in Deep Petrol, cijfers als één paneel (patroon .figures-grid) */
+.ailabs h2 { max-width: 20ch; }
+.ai-figs { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.ai-points { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 5rem); border-bottom: 1px solid var(--line-dark); }
+.ai-points li { display: block; align-items: start; padding-block: 1.75rem; border-top: 1px solid var(--line-dark); }
+.ai-points h3 { color: var(--seafoam); margin-bottom: .5rem; }
+@media (max-width: 960px) { .ai-points { grid-template-columns: 1fr; } }
+
+/* Niveaus: genummerde rijen */
+.levels li { display: grid; grid-template-columns: 8rem 1fr 1.2fr; gap: .5rem clamp(1.5rem, 4vw, 3rem); align-items: baseline; padding-block: clamp(1.5rem, 2.6vw, 2.25rem); border-top: 1px solid var(--line); }
+.levels li:last-child { border-bottom: 1px solid var(--line); }
+.levels h3 { font-size: clamp(1.5rem, 2.3vw, 2.125rem); }
+.lvl { font-weight: 700; font-size: 1.125rem; color: var(--orange-text); }
+@media (max-width: 860px) { .levels li { grid-template-columns: 1fr; } }
+
+/* Afsluiter */
+.acad-close { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: clamp(2rem, 4vw, 3.5rem); }
+.acad-close > div { max-width: 46rem; }
+.acad-close > div > * + * { margin-top: 1rem; }
